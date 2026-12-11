@@ -54,9 +54,21 @@ body {
 }
 
 .nav-button {
-    color: #b5dcb6;
+    display: inline-block;
+    padding: 9px 16px;
+    color: #101810;
+    background: #b7e8b9;
+    border: 1px solid #c9f0ca;
+    border-radius: 7px;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-button:hover {
+    background: #c9f0ca;
+    transform: translateY(-1px);
 }
 
 .hero {

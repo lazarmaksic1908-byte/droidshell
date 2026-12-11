@@ -217,10 +217,17 @@ h1 span {
 }
 
 .feature-card {
-    padding: 22px;
-    background: #171b17;
-    border: 1px solid #303830;
+    padding: 24px;
+    background: #191f19;
+    border: 1px solid #394439;
     border-radius: 8px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.feature-card:hover {
+    background: #1c241c;
+    border-color: #668b68;
+    transform: translateY(-3px);
 }
 
 .feature-icon {

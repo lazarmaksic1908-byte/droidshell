@@ -55,13 +55,13 @@ body {
 
 .nav-button {
     display: inline-block;
-    padding: 12px 21px;
+    padding: 10px 18px;
     color: #0d170e;
     background: #c9f5cb;
     border: 1px solid #ddffdf;
     border-radius: 8px;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     box-shadow: 0 2px 12px rgba(163, 217, 165, 0.14);
     transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;

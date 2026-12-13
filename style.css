@@ -478,3 +478,32 @@ button:active,
 [role="button"]:active {
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
 }
+
+
+/* Compact header for narrow mobile screens. */
+@media (max-width: 420px) {
+    .navbar {
+        padding: 10px 5%;
+        gap: 10px;
+    }
+
+    .logo {
+        min-width: 0;
+        gap: 7px;
+        font-size: 17px;
+        white-space: nowrap;
+    }
+
+    .logo-icon {
+        width: 30px;
+        height: 28px;
+        font-size: 17px;
+    }
+
+    .nav-button {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}

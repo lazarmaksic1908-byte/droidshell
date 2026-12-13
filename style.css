@@ -454,3 +454,27 @@ footer p {
         grid-template-columns: 1fr;
     }
 }
+
+/* Prevent mobile browsers from showing the default blue tap/focus flash. */
+a,
+button,
+[role="button"] {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+    tap-highlight-color: transparent;
+}
+
+a:focus,
+a:focus-visible,
+button:focus,
+button:focus-visible,
+[role="button"]:focus,
+[role="button"]:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+a:active,
+button:active,
+[role="button"]:active {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+}

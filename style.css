@@ -143,45 +143,52 @@ h1 span {
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-/* Sparks originate exactly at the outer edges and travel away from the button. */
+/* Sparks burst outward from the entire perimeter of the button. */
 .download-button::before,
 .download-button::after {
     content: "";
     position: absolute;
-    top: 50%;
-    width: 2px;
-    height: 2px;
-    border-radius: 50%;
+    inset: -7px;
+    z-index: -1;
     pointer-events: none;
     opacity: 0;
+    border-radius: 9px;
+    background-repeat: no-repeat;
 }
 
 .download-button::before {
-    left: 0;
-    background: #efffc0;
-    box-shadow:
-        -5px -10px 0 0 #b8f2bd,
-        -9px -19px 0 0 #ffffff,
-        -13px -4px 0 0 #eaffb4,
-        -6px 8px 0 0 #a3d9a5,
-        -12px 17px 0 0 #c9f5cb,
-        -19px 12px 0 0 #efffc0,
-        -22px -12px 0 0 #ffffff;
-    animation: sparks-left 1.5s ease-out infinite;
+    background-image:
+        radial-gradient(circle, #ffffff 0 1.5px, transparent 2px),
+        radial-gradient(circle, #dfff9e 0 1.5px, transparent 2px),
+        radial-gradient(circle, #a3d9a5 0 1.5px, transparent 2px),
+        radial-gradient(circle, #ffffff 0 1.5px, transparent 2px),
+        radial-gradient(circle, #c9f5cb 0 1.5px, transparent 2px),
+        radial-gradient(circle, #efffc0 0 1.5px, transparent 2px),
+        radial-gradient(circle, #b8f2bd 0 1.5px, transparent 2px),
+        radial-gradient(circle, #ffffff 0 1.5px, transparent 2px);
+    background-position:
+        0% 50%, 100% 50%, 50% 0%, 50% 100%,
+        0% 0%, 100% 0%, 0% 100%, 100% 100%;
+    background-size: 5px 5px;
+    animation: perimeter-burst 1.65s ease-out infinite;
 }
 
 .download-button::after {
-    right: 0;
-    background: #ffffff;
-    box-shadow:
-        5px -11px 0 0 #eaffb4,
-        10px -20px 0 0 #a3d9a5,
-        14px -5px 0 0 #efffc0,
-        7px 9px 0 0 #b8f2bd,
-        13px 18px 0 0 #eaffb4,
-        20px 13px 0 0 #c9f5cb,
-        23px -12px 0 0 #ffffff;
-    animation: sparks-right 1.7s ease-out infinite 0.35s;
+    inset: -10px;
+    background-image:
+        radial-gradient(circle, #efffc0 0 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 0 1px, transparent 2px),
+        radial-gradient(circle, #a3d9a5 0 1px, transparent 2px),
+        radial-gradient(circle, #eaffb4 0 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 0 1px, transparent 2px),
+        radial-gradient(circle, #b8f2bd 0 1px, transparent 2px),
+        radial-gradient(circle, #c9f5cb 0 1px, transparent 2px),
+        radial-gradient(circle, #efffc0 0 1px, transparent 2px);
+    background-position:
+        15% 0%, 85% 0%, 15% 100%, 85% 100%,
+        0% 25%, 100% 30%, 0% 75%, 100% 70%;
+    background-size: 4px 4px;
+    animation: perimeter-burst 1.9s ease-out infinite 0.55s;
 }
 
 .download-button:hover {
@@ -190,18 +197,21 @@ h1 span {
     box-shadow: 0 0 18px rgba(163, 217, 165, 0.32), 0 7px 22px rgba(111, 196, 119, 0.2);
 }
 
-@keyframes sparks-left {
-    0% { opacity: 0; transform: translate(0, 0) scale(0.35); }
-    10% { opacity: 1; }
-    65% { opacity: 0.9; }
-    100% { opacity: 0; transform: translate(-28px, -2px) scale(1.15); }
-}
-
-@keyframes sparks-right {
-    0% { opacity: 0; transform: translate(0, 0) scale(0.35); }
-    10% { opacity: 1; }
-    65% { opacity: 0.9; }
-    100% { opacity: 0; transform: translate(28px, 2px) scale(1.15); }
+@keyframes perimeter-burst {
+    0% {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    12% {
+        opacity: 1;
+    }
+    65% {
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.42);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

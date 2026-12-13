@@ -143,44 +143,44 @@ h1 span {
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
+/* Sparks burst outward from the two outside edges of the button. */
 .download-button::before,
 .download-button::after {
     content: "";
     position: absolute;
-    z-index: -1;
-    left: 50%;
+    z-index: 2;
     top: 50%;
-    width: 4px;
-    height: 4px;
+    width: 3px;
+    height: 3px;
     border-radius: 1px;
     pointer-events: none;
     opacity: 0;
 }
 
 .download-button::before {
+    left: -2px;
     background: #efffc0;
     box-shadow:
-        -43px -17px 0 0 #b8f2bd,
-        -28px 24px 0 0 #eaffb4,
-        34px -22px 0 0 #eaffb4,
-        47px 13px 0 0 #a3d9a5,
-        -13px -31px 0 0 #ffffff,
-        17px 31px 0 0 #c9f5cb;
-    animation: button-sparks-one 2.7s ease-in-out infinite;
+        0 -12px 0 0 #b8f2bd,
+        5px -24px 0 0 #ffffff,
+        9px -5px 0 0 #eaffb4,
+        3px 13px 0 0 #a3d9a5,
+        11px 23px 0 0 #c9f5cb,
+        -4px 20px 0 0 #efffc0;
+    animation: sparks-left 1.8s ease-out infinite;
 }
 
 .download-button::after {
-    width: 3px;
-    height: 3px;
+    right: -2px;
     background: #ffffff;
     box-shadow:
-        -53px 2px 0 0 #dfff9e,
-        -35px -28px 0 0 #a3d9a5,
-        27px 26px 0 0 #eaffb4,
-        54px -9px 0 0 #c9f5cb,
-        5px -35px 0 0 #efffc0,
-        -8px 35px 0 0 #b8f2bd;
-    animation: button-sparks-two 3.3s ease-in-out infinite 0.35s;
+        0 -17px 0 0 #eaffb4,
+        -6px -25px 0 0 #a3d9a5,
+        -10px -7px 0 0 #efffc0,
+        -3px 12px 0 0 #b8f2bd,
+        -9px 24px 0 0 #eaffb4,
+        4px 19px 0 0 #c9f5cb;
+    animation: sparks-right 2s ease-out infinite 0.45s;
 }
 
 .download-button:hover {
@@ -189,16 +189,18 @@ h1 span {
     box-shadow: 0 0 18px rgba(163, 217, 165, 0.32), 0 7px 22px rgba(111, 196, 119, 0.2);
 }
 
-@keyframes button-sparks-one {
-    0%, 100% { opacity: 0; transform: translateY(8px) rotate(0deg) scale(0.35); }
-    18%, 78% { opacity: 1; }
-    48% { opacity: 0.9; transform: translateY(-8px) rotate(45deg) scale(1.15); }
+@keyframes sparks-left {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+    12% { opacity: 1; }
+    72% { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(-25px, -3px) scale(1.1) rotate(65deg); }
 }
 
-@keyframes button-sparks-two {
-    0%, 100% { opacity: 0; transform: translateY(-5px) rotate(0deg) scale(0.4); }
-    22%, 72% { opacity: 0.95; }
-    52% { opacity: 1; transform: translateY(9px) rotate(-45deg) scale(1.2); }
+@keyframes sparks-right {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+    12% { opacity: 1; }
+    72% { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(25px, 3px) scale(1.1) rotate(-65deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
